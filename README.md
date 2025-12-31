@@ -2,13 +2,10 @@
 
 Simple exporter to expose metrics from the Brevo (formerly Sendinblue) API
 
-<img width="211" height="155" alt="image" src="https://github.com/user-attachments/assets/075740d9-94b3-4fb4-803e-4cbca64c8a13" />
-
 ## Rationale
 
-Because I use the Brevo free tier, I have a send limit of 300 emails per day. I created this very simple Prometheus exporter because I wanted to monitor the amount of e-mails sent/credits remaining and store the usage in a TSDB.
-
-Right now the credits remaining in the account is the only metric that's being exposed but issues/pull requests to expand the functionality are welcome.
+I fork this very simple Prometheus exporter because I wanted to monitor the amount of e-mails sent and store the usage in a TSDB.
+fork from https://github.com/lazaroblanc/brevo-exporter
 
 ## Usage
 
@@ -17,7 +14,7 @@ If not already present: Generate an API key -> https://app.brevo.com/settings/ke
 ### Docker CLI
 
 ```
-docker run -e BREVO_API_KEY='your-brevo-api-key' -p 3000:3000 ghcr.io/lazaroblanc/brevo-exporter:latest
+docker run -e BREVO_API_KEY='your-brevo-api-key' -p 3000:3000 ghcr.io/feiltom/brevo-exporter:latest
 ```
 
 ### docker-compose
@@ -25,7 +22,7 @@ docker run -e BREVO_API_KEY='your-brevo-api-key' -p 3000:3000 ghcr.io/lazaroblan
 ```yaml
 services:
   server:
-    image: ghcr.io/lazaroblanc/brevo-exporter:latest
+    image: ghcr.io/feiltom/brevo-exporter:latest
     environment:
       BREVO_API_KEY: 'your-brevo-api-key'
     ports:
@@ -47,3 +44,4 @@ services:
 | Name          | Description                                               |
 |---------------|-----------------------------------------------------------|
 | brevo_credits | Number of credits remaining in the Brevo account per plan |
+| brevo_stats   | Stats of transactionnal mail                              |
